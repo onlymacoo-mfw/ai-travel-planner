@@ -1,0 +1,25 @@
+[Unit]
+Description=AI Travel Planner Web (FastAPI + SQLite)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=atp
+Group=atp
+WorkingDirectory=/opt/ai-travel-planner/backend
+Environment=ATP_HOST=127.0.0.1
+Environment=ATP_PORT=8765
+Environment=ATP_DATA_DIR=/var/lib/ai-travel-planner
+Environment=ATP_STATIC_DIR=/opt/ai-travel-planner/frontend
+Environment=ATP_PUBLIC_URL=http://<SERVER_IP>:8088
+Environment=ATP_ENABLE_LOCAL_AI=0
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/ai-travel-planner/venv/bin/python /opt/ai-travel-planner/backend/run_server.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

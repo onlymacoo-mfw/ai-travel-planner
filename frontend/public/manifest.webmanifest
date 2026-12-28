@@ -1,0 +1,14 @@
+{
+  "name": "AI 智能旅游规划 · TravelMind",
+  "short_name": "AI 旅行规划",
+  "description": "具备搜索、研究、推理、决策与执行能力的 AI 智能旅游规划助手",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2f5fa",
+  "theme_color": "#0f766e",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

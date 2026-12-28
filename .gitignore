@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+backend/build/
+backend/dist/
+*.spec
+
+# Node
+node_modules/
+frontend/dist/
+desktop/dist/
+desktop/out/
+npm-debug.log*
+
+# Runtime data / secrets
+data/
+*.db
+*.db-wal
+*.db-shm
+*.key
+*.secret
+.env
+.env.*
+!.env.example
+
+# Release binaries
+release/*
+!release/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local security scan artifacts
+.mimosa/

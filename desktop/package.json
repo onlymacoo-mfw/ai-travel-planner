@@ -1,0 +1,73 @@
+{
+  "name": "ai-travel-planner-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI 智能旅游规划与决策系统桌面端（Electron 壳 + 本地 FastAPI 后端）",
+  "main": "main.js",
+  "author": "AI Travel Planner Team",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.aitravelplanner.desktop",
+    "productName": "AI 智能旅游规划",
+    "copyright": "Copyright © 2026 AI Travel Planner",
+    "directories": {
+      "output": "../release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "asar": true,
+    "extraResources": [
+      {
+        "from": "../backend/dist/aitravel-backend.exe",
+        "to": "backend/aitravel-backend.exe"
+      },
+      {
+        "from": "../frontend/dist",
+        "to": "frontend"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "AITravelPlanner-Setup-${version}.exe",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI 智能旅游规划",
+      "uninstallDisplayName": "AI 智能旅游规划",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "artifactName": "AITravelPlanner-Setup-${version}.exe"
+    }
+  }
+}
